@@ -81,8 +81,8 @@ main .button:hover { background: var(--green-dark); }
 /* Timeline */
 .timeline { list-style: none; padding: 0; margin: 0 auto; max-width: 760px; position: relative; }
 .timeline::before { content: ""; position: absolute; left: 7px; top: .5rem; bottom: .5rem; width: 1px; background: var(--sage); }
-.timeline li { position: relative; padding: 0 0 2.25rem 2.5rem; }
-.timeline li::before {
+.timeline > li { position: relative; padding: 0 0 2.25rem 2.5rem; }
+.timeline > li::before {
   content: ""; position: absolute; left: 0; top: .45rem; width: 15px; height: 15px; border-radius: 50%;
   background: var(--ivory); border: 2px solid var(--green);
 }
@@ -90,6 +90,11 @@ main .button:hover { background: var(--green-dark); }
 .tl-day { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .timeline h3 { margin-top: .15rem; }
 .timeline p { margin: 0; }
+.timeline p + p { margin-top: .5rem; }
+.schedule { list-style: none; padding: 0; margin: .5rem 0 .75rem; }
+.schedule li { display: flex; gap: 1rem; padding: .45rem 0; border-bottom: 1px solid var(--line); }
+.schedule li:last-child { border-bottom: 0; }
+.schedule .time { flex: 0 0 5.5rem; font-weight: 600; color: var(--green); font-variant-numeric: tabular-nums; }
 
 /* Cards */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }

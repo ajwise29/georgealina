@@ -60,7 +60,6 @@
       full_name: name,
       email: email,
       attending: attending,
-      plus_one_name: attending ? clean(form.plus_one_name.value, 120) || null : null,
       events: events,
       dietary: attending ? clean(form.dietary.value, 300) || null : null,
       song: attending ? clean(form.song.value, 200) || null : null,

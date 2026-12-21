@@ -12,7 +12,6 @@ create table if not exists public.rsvps (
   full_name      text not null check (char_length(full_name) between 1 and 120),
   email          text not null check (char_length(email) <= 200 and email ~* '^[^\s@]+@[^\s@]+\.[^\s@]+$'),
   attending      boolean not null,
-  plus_one_name  text check (char_length(plus_one_name) <= 120),
   events         text[] not null default '{}'
                  check (events <@ array['friday','saturday','sunday']::text[]),
   dietary        text check (char_length(dietary) <= 300),
@@ -25,7 +24,7 @@ alter table public.rsvps force row level security;
 
 -- Remove default privileges, then allow anon to insert only these columns.
 revoke all on table public.rsvps from anon, authenticated;
-grant insert (full_name, email, attending, plus_one_name, events, dietary, song, message)
+grant insert (full_name, email, attending, events, dietary, song, message)
   on table public.rsvps to anon;
 
 drop policy if exists "anon can submit rsvp" on public.rsvps;
@@ -63,7 +62,6 @@ with (security_invoker = true) as
 select
   count(*) filter (where attending)                                   as accepted,
   count(*) filter (where not attending)                               as declined,
-  count(*) filter (where attending and plus_one_name is not null)     as plus_ones,
   count(*) filter (where 'friday'   = any(events))                    as friday,
   count(*) filter (where 'saturday' = any(events))                    as saturday,
   count(*) filter (where 'sunday'   = any(events))                    as sunday
