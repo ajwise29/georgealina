@@ -152,13 +152,19 @@ input:focus, textarea:focus { outline: 2px solid var(--sage); outline-offset: 1p
 /* Travel and dress code */
 .spaced { margin-top: 2rem; }
 .lead { text-align: center; font-family: var(--serif); font-size: 1.75rem; color: var(--green-dark); margin: 0 0 2rem; }
-.dress { display: grid; grid-template-columns: 200px 1fr; gap: 2.5rem; align-items: start; max-width: 860px; }
+.dress { display: grid; grid-template-columns: 420px 1fr; gap: 3rem; align-items: start; max-width: 980px; }
 .dress-art { width: 100%; height: auto; }
 .kit { list-style: none; padding: 0; margin: 0; }
 .kit li { padding: .5rem 0; border-bottom: 1px solid var(--line); }
 .note { background: var(--green-soft); border-left: 3px solid var(--green); padding: .9rem 1rem; margin: 1.25rem 0 0; }
-#dress.narrow > .dress { max-width: 860px; }
+
 @media (max-width: 640px) {
   .dress { grid-template-columns: 1fr; }
   .dress-art { max-width: 170px; margin: 0 auto; }
 }
+
+.dress-photo { margin: 0; }
+.dress-photo img { width: 100%; height: auto; display: block; }
+.dress-photo figcaption { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-align: center; margin-top: .6rem; }
+@media (max-width: 640px) { .dress-photo { max-width: 340px; margin: 0 auto; } }
+#dress .lead { max-width: 980px; margin-left: auto; margin-right: auto; text-align: center; }
