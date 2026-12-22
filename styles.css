@@ -116,7 +116,7 @@ main .button:hover { background: var(--paper); color: var(--ink); }
 .schedule .time { flex: 0 0 5.5rem; font-style: italic; font-variant-numeric: lining-nums tabular-nums; }
 
 /* Cards */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
 .card { background: var(--paper); border: 1px solid var(--line); padding: 2.25rem 1.75rem; text-align: center; }
 .card-icon {
   width: 54px; height: 54px; margin: 0 auto 1rem; border-radius: 50%; border: 1px solid var(--ink);
